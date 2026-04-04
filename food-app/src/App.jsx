@@ -13,10 +13,11 @@ function App() {
 
     try {
       const response = await fetch(
-        `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1`
-      );
+    `https://corsproxy.io/?https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(query)}&search_simple=1&action=process&json=1`
+    );
 
       const data = await response.json();
+      console.log(data);
 
       // Filter valid products
       const filtered = data.products.filter(
@@ -34,7 +35,7 @@ function App() {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h1>🍔 Food Nutrition App</h1>
+      <h1>🍔 Food Nutrition App - Part1</h1>
 
       <SearchBar onSearch={handleSearch} />
 
